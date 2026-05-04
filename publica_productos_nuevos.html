@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pública 3.0 — Productos</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=Raleway:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --Y:#FCD447;--N:#111;--W:#fff;
+  --G1:#1a1a1a;--G2:#242424;--G3:#888;--border:#2e2e2e;
+  --fh:'Barlow Semi Condensed',sans-serif;
+  --fb:'Raleway',sans-serif;
+}
+html,body{height:100%;overflow:hidden;}
+body{background:var(--N);color:var(--W);font-family:var(--fb);cursor:none;}
+
+/* CURSOR */
+.cursor{position:fixed;z-index:9999;pointer-events:none;}
+.cursor-dot{width:8px;height:8px;background:var(--Y);border-radius:50%;transform:translate(-50%,-50%);}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(252,212,71,.5);border-radius:50%;transform:translate(-50%,-50%);transition:width .25s,height .25s,border-color .25s;}
+.hovering .cursor-ring{width:54px;height:54px;border-color:var(--Y);}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 3.5rem;border-bottom:1px solid var(--border);background:var(--N);}
+.logo-img{height:18px;width:auto;display:block;}
+.nav-right{display:flex;align-items:center;gap:1.5rem;}
+.nav-label{font-family:var(--fh);font-weight:700;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--G3);}
+.nav-dots{display:flex;gap:6px;align-items:center;}
+.nav-dot{width:6px;height:6px;border-radius:50%;background:var(--G2);border:none;cursor:none;transition:background .2s,transform .2s;}
+.nav-dot.active{background:var(--Y);transform:scale(1.4);}
+
+/* DECK */
+.deck{position:fixed;inset:52px 0 0;overflow:hidden;}
+.slide{
+  position:absolute;inset:0;padding:4.5rem 3.5rem 4rem;
+  display:flex;flex-direction:column;
+  opacity:0;pointer-events:none;
+  transform:translateY(28px);
+  transition:opacity .45s cubic-bezier(.4,0,.2,1), transform .45s cubic-bezier(.4,0,.2,1);
+  overflow-y:auto;
+}
+@media(min-width:1000px){.slide{padding:5rem 6rem 4.5rem;}}
+.slide.active{opacity:1;pointer-events:all;transform:translateY(0);}
+.slide.exit-up{opacity:0;transform:translateY(-22px);}
+.slide.exit-down{opacity:0;transform:translateY(22px);}
+.slide::-webkit-scrollbar{width:3px;}
+.slide::-webkit-scrollbar-thumb{background:var(--border);}
+
+/* TYPE */
+.eyebrow{font-family:var(--fh);font-weight:700;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:var(--Y);margin-bottom:.4rem;}
+.slide-h{font-family:var(--fh);font-weight:900;line-height:.91;text-transform:uppercase;color:var(--W);letter-spacing:-.02em;font-size:clamp(3rem,6.5vw,5.5rem);}
+.slide-h .ghost{display:block;font-size:clamp(4.5rem,12vw,10rem);color:var(--Y);opacity:.1;line-height:.84;margin-bottom:-.06em;letter-spacing:-.03em;}
+.slide-h .y{color:var(--Y);}
+
+/* ─ SLIDE 0: PORTADA ─────────────────────────────── */
+.slide-portada{background:var(--N);justify-content:flex-start;}
+.portada-ver{
+  font-family:var(--fh);font-weight:900;
+  font-size:clamp(6rem,18vw,16rem);
+  color:var(--Y);opacity:.13;line-height:1;letter-spacing:-.04em;
+  user-select:none;margin-bottom:1.5rem;
+  animation:fadeIn 1s ease forwards;
+}
+.portada-tag{
+  font-family:var(--fh);font-weight:700;font-size:.68rem;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--Y);
+  margin-bottom:1.75rem;
+  opacity:0;animation:slideUp .5s .25s ease forwards;
+}
+.portada-h{
+  font-family:var(--fh);font-weight:900;
+  font-size:clamp(3.8rem,9vw,7.5rem);line-height:.9;
+  letter-spacing:-.02em;text-transform:uppercase;
+  color:var(--W);max-width:860px;
+  opacity:0;animation:slideUp .5s .4s ease forwards;
+}
+.portada-h .y{color:var(--Y);}
+.portada-cta{
+  margin-top:2.5rem;display:inline-flex;align-items:center;gap:1rem;
+  background:var(--Y);color:var(--N);border:none;
+  font-family:var(--fh);font-weight:800;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:13px 26px;cursor:none;
+  transition:gap .2s,padding .2s;
+  opacity:0;animation:slideUp .5s .55s ease forwards;
+}
+.portada-cta:hover{gap:1.6rem;}
+.portada-cta-arr{transition:transform .2s;}
+.portada-cta:hover .portada-cta-arr{transform:translateX(5px);}
+
+/* ─ SLIDE 1: QUÉ HACE PÚBLICA HOY ────────────────── */
+.slide-diag{background:var(--G1);justify-content:center;}
+.diag-head{margin-bottom:3rem;}
+.diag-cols{display:grid;grid-template-columns:1fr 1fr;gap:4rem;max-width:1100px;}
+@media(max-width:700px){.diag-cols{grid-template-columns:1fr;gap:2.5rem;}}
+.col-label{font-family:var(--fh);font-weight:700;font-size:.63rem;letter-spacing:.28em;text-transform:uppercase;color:var(--Y);margin-bottom:1.25rem;padding-bottom:.7rem;border-bottom:1px solid var(--border);}
+.diag-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1rem;}
+.dot{width:4px;height:4px;border-radius:50%;background:var(--Y);margin-top:.65em;flex-shrink:0;}
+.diag-text{font-family:var(--fb);font-size:.84rem;line-height:1.7;color:#bbb;}
+.slide-nav-btn{
+  margin-top:auto;padding-top:2rem;align-self:flex-start;
+  display:inline-flex;align-items:center;gap:.85rem;
+  background:none;border:1px solid var(--border);color:var(--G3);
+  font-family:var(--fh);font-weight:700;font-size:.72rem;letter-spacing:.15em;text-transform:uppercase;
+  padding:10px 20px;cursor:none;transition:border-color .15s,color .15s,gap .2s;
+}
+.slide-nav-btn:hover{border-color:var(--Y);color:var(--Y);gap:1.2rem;}
+
+/* ─ SLIDE 2: CARTERA / EJES ──────────────────────── */
+.slide-ejes{background:var(--N);justify-content:flex-start;}
+.ejes-head{margin-bottom:2.5rem;}
+.ejes-grid{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--border);max-width:1100px;}
+@media(max-width:860px){.ejes-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:480px){.ejes-grid{grid-template-columns:1fr;}}
+.eje-col{padding:2rem 1.75rem;border-right:1px solid var(--border);}
+.eje-col:last-child{border-right:none;}
+.eje-num{font-family:var(--fh);font-weight:900;font-size:2.2rem;color:var(--Y);line-height:1;margin-bottom:.1rem;}
+.eje-titulo{font-family:var(--fh);font-weight:900;font-style:italic;font-size:.9rem;text-transform:uppercase;color:var(--Y);letter-spacing:.05em;margin-bottom:.15rem;}
+.eje-subtit{font-family:var(--fh);font-weight:600;font-size:.75rem;color:var(--W);margin-bottom:1.5rem;}
+.prod-pill{
+  display:flex;align-items:center;gap:.7rem;
+  background:var(--G2);border-radius:100px;
+  padding:7px 16px;margin-bottom:.6rem;
+  font-family:var(--fh);font-weight:600;font-size:.75rem;color:#bbb;cursor:none;
+  transition:background .15s,color .15s,transform .2s;
+  border:1px solid transparent;width:100%;text-align:left;
+}
+.prod-pill:hover{background:#2e2e2e;color:var(--W);transform:translateX(4px);}
+.prod-pill.highlighted{background:rgba(252,212,71,.12);border-color:rgba(252,212,71,.35);color:var(--Y);}
+.prod-pill-num{font-weight:800;color:var(--Y);font-size:.68rem;flex-shrink:0;}
+.ejes-footer{margin-top:2rem;max-width:1100px;display:flex;justify-content:flex-end;}
+
+/* ─ SLIDE 3: QUIZ ────────────────────────────────── */
+.slide-quiz{background:var(--N);justify-content:center;}
+.quiz-intro-h{font-family:var(--fh);font-weight:900;font-size:clamp(2.5rem,5vw,4.2rem);line-height:.92;text-transform:uppercase;color:var(--W);letter-spacing:-.015em;margin-bottom:.4rem;}
+.quiz-intro-h .y{color:var(--Y);}
+.quiz-intro-sub{font-family:var(--fb);font-size:.88rem;color:var(--G3);margin-bottom:2.5rem;line-height:1.7;max-width:560px;}
+.quiz-wrap{max-width:740px;}
+.quiz-progress{display:flex;gap:6px;margin-bottom:2.5rem;}
+.qp-bar{height:3px;flex:1;background:var(--border);transition:background .3s;}
+.qp-bar.done{background:var(--Y);}
+.qp-bar.cur{background:rgba(252,212,71,.35);}
+.quiz-step{display:none;}
+.quiz-step.active{display:block;}
+.quiz-num{font-family:var(--fh);font-weight:700;font-size:.63rem;letter-spacing:.22em;text-transform:uppercase;color:var(--Y);margin-bottom:.6rem;}
+.quiz-q{font-family:var(--fh);font-weight:800;font-style:italic;font-size:clamp(1.3rem,2.8vw,2rem);text-transform:uppercase;color:var(--W);line-height:1;margin-bottom:1.5rem;}
+.quiz-options{display:flex;flex-direction:column;gap:.65rem;}
+.quiz-opt{
+  display:flex;align-items:center;gap:1.25rem;
+  background:var(--G2);border:1px solid var(--border);
+  padding:.9rem 1.4rem;cursor:none;
+  font-family:var(--fh);font-weight:600;font-size:.92rem;color:#bbb;
+  transition:background .15s,border-color .15s,color .15s;text-align:left;
+}
+.quiz-opt:hover{background:#2e2e2e;border-color:#444;color:var(--W);}
+.quiz-opt.selected{background:var(--Y);border-color:var(--Y);color:var(--N);}
+.quiz-opt-letter{font-family:var(--fh);font-weight:900;font-size:1rem;color:var(--Y);min-width:18px;transition:color .15s;}
+.quiz-opt.selected .quiz-opt-letter{color:var(--N);}
+
+/* Resultado */
+.resultado-wrap{display:none;}
+.resultado-wrap.visible{display:block;animation:slideUp .45s ease forwards;}
+.resultado-eyebrow{font-family:var(--fh);font-weight:700;font-size:.63rem;letter-spacing:.25em;text-transform:uppercase;color:var(--Y);margin-bottom:.6rem;}
+.resultado-nombre{font-family:var(--fh);font-weight:900;font-size:clamp(2.2rem,4.5vw,3.6rem);text-transform:uppercase;color:var(--W);letter-spacing:-.015em;line-height:.92;margin-bottom:.35rem;}
+.resultado-sub{font-family:var(--fh);font-weight:700;font-style:italic;font-size:1.05rem;color:var(--Y);margin-bottom:1.25rem;text-transform:uppercase;}
+.resultado-razon{font-family:var(--fb);font-size:.87rem;color:var(--G3);line-height:1.8;max-width:540px;margin-bottom:2rem;padding:1.25rem 1.5rem;border-left:2px solid var(--Y);background:rgba(252,212,71,.04);}
+.res-btns{display:flex;gap:.75rem;flex-wrap:wrap;}
+.btn-ghost{background:none;color:var(--G3);border:1px solid var(--border);font-family:var(--fh);font-weight:700;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;padding:10px 20px;cursor:none;transition:border-color .15s,color .15s;}
+.btn-ghost:hover{border-color:#555;color:var(--W);}
+
+/* ─ SLIDE 4: VECTORES ────────────────────────────── */
+.slide-vec{background:var(--G1);justify-content:flex-start;}
+.vec-head{margin-bottom:2rem;flex-shrink:0;}
+.vec-list{max-width:920px;flex-shrink:0;}
+.vec-item{
+  display:grid;grid-template-columns:56px 1fr;gap:2rem;
+  padding:2rem 0;
+  border-bottom:1px solid var(--border);align-items:start;
+  opacity:0;transform:translateX(-24px);
+  transition:opacity .55s ease, transform .55s ease;
+}
+.vec-item:first-child{border-top:1px solid var(--border);}
+.slide-vec.active .vec-item:nth-child(1){opacity:1;transform:translateX(0);transition-delay:.1s;}
+.slide-vec.active .vec-item:nth-child(2){opacity:1;transform:translateX(0);transition-delay:.25s;}
+.slide-vec.active .vec-item:nth-child(3){opacity:1;transform:translateX(0);transition-delay:.4s;}
+.vec-arrow{width:56px;height:56px;background:var(--Y);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:1.4rem;color:var(--N);font-weight:900;margin-top:3px;}
+.vec-body h3{font-family:var(--fh);font-weight:800;font-size:1.1rem;text-transform:uppercase;color:var(--W);margin-bottom:.5rem;letter-spacing:.05em;}
+.vec-body p{font-family:var(--fb);font-size:.83rem;color:var(--G3);line-height:1.8;}
+
+/* ─ SLIDE 5: CIERRE ──────────────────────────────── */
+.slide-cierre{background:var(--Y);justify-content:center;align-items:flex-start;overflow:hidden;}
+.cierre-eyebrow{font-family:var(--fh);font-weight:700;font-size:.65rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(0,0,0,.4);margin-bottom:1.5rem;opacity:0;transform:translateY(12px);transition:opacity .5s .1s ease,transform .5s .1s ease;}
+.cierre-h{font-family:var(--fh);font-weight:900;font-size:clamp(3.5rem,9vw,7.5rem);line-height:.9;text-transform:uppercase;color:var(--N);letter-spacing:-.025em;max-width:750px;}
+.cierre-word{display:inline-block;opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.slide-cierre.active .cierre-eyebrow{opacity:1;transform:translateY(0);}
+.slide-cierre.active .cierre-word.w1{opacity:1;transform:translateY(0);transition-delay:.2s;}
+.slide-cierre.active .cierre-word.w2{opacity:1;transform:translateY(0);transition-delay:.35s;}
+.slide-cierre.active .cierre-word.w3{opacity:1;transform:translateY(0);transition-delay:.5s;}
+.cierre-pulse{position:absolute;bottom:-120px;right:-80px;width:400px;height:400px;border-radius:50%;background:rgba(0,0,0,.07);animation:pulse 3s ease-in-out infinite;}
+.cierre-pulse2{position:absolute;bottom:-60px;right:-30px;width:260px;height:260px;border-radius:50%;background:rgba(0,0,0,.05);animation:pulse 3s .8s ease-in-out infinite;}
+@keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.08);}}
+
+/* MODAL */
+.modal-overlay{display:none;position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.92);backdrop-filter:blur(4px);align-items:stretch;}
+.modal-overlay.open{display:flex;}
+.modal-inner{background:var(--N);width:100%;max-width:860px;margin:auto;display:flex;flex-direction:column;animation:modalIn .35s ease forwards;max-height:96vh;overflow:hidden;}
+@keyframes modalIn{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+.modal-bar{border-bottom:1px solid var(--Y);display:flex;align-items:center;justify-content:space-between;padding:0 3rem;flex-shrink:0;}
+.modal-bar-left{display:flex;align-items:center;gap:1.5rem;}
+.modal-bar-eje{font-family:var(--fh);font-weight:800;font-style:italic;font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--Y);}
+.modal-bar-name{font-family:var(--fh);font-weight:700;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--G3);}
+.modal-close{background:none;border:1px solid var(--border);color:var(--G3);font-family:var(--fh);font-weight:700;font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;cursor:none;padding:5px 16px;border-radius:100px;transition:border-color .15s,color .15s;}
+.modal-close:hover{border-color:var(--W);color:var(--W);}
+.modal-body{display:block;overflow-y:auto;}
+.modal-left{background:var(--G1);padding:3.5rem;display:flex;flex-direction:column;border-bottom:1px solid var(--border);}
+.modal-right{background:var(--N);padding:3.5rem;display:flex;flex-direction:column;}
+.modal-accent{width:0;height:4px;background:var(--Y);margin-bottom:1.5rem;animation:accentIn .5s .1s ease forwards;}
+@keyframes accentIn{to{width:60px;}}
+.modal-prod-num{font-family:var(--fh);font-weight:900;font-size:9rem;color:var(--Y);opacity:.07;line-height:1;margin-bottom:-2rem;user-select:none;letter-spacing:-.04em;}
+.modal-nombre{font-family:var(--fh);font-weight:900;font-size:clamp(2rem,4vw,3.2rem);line-height:.9;text-transform:uppercase;color:var(--W);letter-spacing:-.015em;margin-bottom:.4rem;}
+.modal-sub{font-family:var(--fh);font-weight:700;font-style:italic;font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--Y);text-transform:uppercase;letter-spacing:.02em;margin-bottom:1.75rem;}
+.modal-tagline{font-family:var(--fb);font-size:.86rem;color:var(--G3);line-height:1.8;border-top:1px solid var(--border);padding-top:1.5rem;margin-bottom:1.75rem;}
+.modal-pilot-block{margin-top:2rem;padding-top:1.75rem;border-top:1px solid var(--border);}
+.modal-field{padding:1.75rem 0;border-bottom:1px solid var(--border);}
+.modal-field:first-child{padding-top:0;}
+.modal-field:last-child{border-bottom:none;padding-bottom:0;}
+.mf-label{font-family:var(--fh);font-weight:800;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:var(--Y);margin-bottom:.8rem;}
+.mf-val{font-family:var(--fb);font-size:.85rem;line-height:1.75;color:#bbb;}
+.mf-val ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.3rem;}
+.mf-val ul li{padding-left:1.2rem;position:relative;}
+.mf-val ul li::before{content:"—";position:absolute;left:0;color:var(--Y);font-size:.75rem;top:.12em;font-family:var(--fh);}
+
+/* ANIMS */
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+@keyframes slideUp{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursorDot" style="position:fixed;z-index:9999;pointer-events:none;"><div class="cursor-dot"></div></div>
+<div class="cursor" id="cursorRing" style="position:fixed;z-index:9998;pointer-events:none;"><div class="cursor-ring"></div></div>
+
+<nav>
+  <img class="logo-img" src="data:image/png;base64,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" alt="Pública">
+  <div class="nav-right">
+    <span class="nav-label" id="navLabel"></span>
+    <div class="nav-dots" id="navDots"></div>
+  </div>
+</nav>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 0: PORTADA -->
+  <div class="slide slide-portada active" data-label="Inicio" data-idx="0">
+    <div class="portada-ver">3.0</div>
+    <div class="portada-tag">Pública 3.0 — Propuesta Interna — Mayo 2026</div>
+    <h1 class="portada-h">LO QUE<br>PODRÍAMOS<br><span class="y">VENDER</span><br>MAÑANA.</h1>
+    <button class="portada-cta" onclick="goTo(1)">
+      Empezar <span class="portada-cta-arr">→</span>
+    </button>
+  </div>
+
+  <!-- SLIDE 1: QUÉ HACE PÚBLICA HOY -->
+  <div class="slide slide-diag" data-label="Contexto" data-idx="1">
+    <div class="diag-head">
+      <div class="eyebrow">01. Punto de partida</div>
+      <h2 class="slide-h"><span class="ghost">3.0</span>QUÉ HACE<br><span class="y">PÚBLICA</span> HOY.</h2>
+    </div>
+    <div class="diag-cols">
+      <div>
+        <div class="col-label">Servicios actuales</div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Posicionamiento y reputación — estrategias para líderes y organizaciones.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Crisis y comunicación adversa — unidades de soporte estratégico ante situaciones de riesgo reputacional.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Comunidades digitales — construcción de audiencias con narrativa y valores de marca.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Vocería y liderazgo — planes de comunicación para que líderes conecten con su ecosistema.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Always-on de contenidos — producción continua para clientes con presencia activa.</div></div>
+      </div>
+      <div>
+        <div class="col-label">Qué ves como oportunidad</div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">El trabajo estratégico existe, pero el dato y la visualización todavía no hablan como capa separable y vendible.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Los informes a clientes son PDFs estáticos. El formato no está a la altura del contenido.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">La IA habilita escala en producción, pero no hay un producto empaquetado que lo explote sistemáticamente.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Los eventos institucionales son momentos de altísima visibilidad. El diseño de experiencia no está capturado como servicio.</div></div>
+        <div class="diag-item"><div class="dot"></div><div class="diag-text">Los sistemas de marca existen, pero no como activo reutilizable que baje costos del always-on.</div></div>
+      </div>
+    </div>
+    <button class="slide-nav-btn" onclick="goTo(2)">Ver la cartera de productos <span>→</span></button>
+  </div>
+
+  <!-- SLIDE 2: CARTERA DE PRODUCTOS -->
+  <div class="slide slide-ejes" data-label="Productos" data-idx="2">
+    <div class="ejes-head">
+      <div class="eyebrow">02. Cartera nueva</div>
+      <h2 class="slide-h"><span class="ghost">3.0</span>4 EJES PARA<br><span class="y">DESARROLLAR</span> PRODUCTOS.</h2>
+    </div>
+    <div class="ejes-grid" id="ejesGrid"></div>
+    <div class="ejes-footer">
+      <button class="slide-nav-btn" onclick="goTo(3)">Encontrá tu producto <span>→</span></button>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: QUIZ INTERACTIVO -->
+  <div class="slide slide-quiz" data-label="Quiz" data-idx="3">
+    <div class="eyebrow">03. Encontrá el producto</div>
+    <h2 class="quiz-intro-h">TRES PREGUNTAS.<br><span class="y">UN PRODUCTO.</span></h2>
+    <p class="quiz-intro-sub">Respondé según el cliente que tenés en mente. El sistema te recomienda qué proponer y por qué.</p>
+    <div id="comboCounter" style="display:none;font-family:var(--fh);font-weight:700;font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--Y);opacity:.7;margin-bottom:1.5rem;"></div>
+
+    <div class="quiz-wrap">
+      <div class="quiz-progress" id="quizProgress">
+        <div class="qp-bar cur"></div>
+        <div class="qp-bar"></div>
+        <div class="qp-bar"></div>
+      </div>
+
+      <div class="quiz-step active" id="qStep0">
+        <div class="quiz-num">Pregunta 1 de 3</div>
+        <div class="quiz-q">¿Cuál es el mayor problema de comunicación de tu cliente?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-step="0" data-val="datos" onclick="selectOpt(this)"><span class="quiz-opt-letter">A</span>Tiene datos pero nadie los entiende ni actúa sobre ellos</button>
+          <button class="quiz-opt" data-step="0" data-val="cultura" onclick="selectOpt(this)"><span class="quiz-opt-letter">B</span>Su cultura interna no se ve ni se entiende desde afuera</button>
+          <button class="quiz-opt" data-step="0" data-val="narrativa" onclick="selectOpt(this)"><span class="quiz-opt-letter">C</span>Su narrativa es genérica y no conecta con cada audiencia</button>
+          <button class="quiz-opt" data-step="0" data-val="crisis" onclick="selectOpt(this)"><span class="quiz-opt-letter">D</span>Reacciona tarde a situaciones críticas o de alta exposición</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="qStep1">
+        <div class="quiz-num">Pregunta 2 de 3</div>
+        <div class="quiz-q">¿Qué tipo de organización es?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-step="1" data-val="corp" onclick="selectOpt(this)"><span class="quiz-opt-letter">A</span>Corporación grande con múltiples audiencias</button>
+          <button class="quiz-opt" data-step="1" data-val="tech" onclick="selectOpt(this)"><span class="quiz-opt-letter">B</span>Empresa de tecnología o startup en crecimiento</button>
+          <button class="quiz-opt" data-step="1" data-val="lider" onclick="selectOpt(this)"><span class="quiz-opt-letter">C</span>Líder o CEO con alta exposición pública</button>
+          <button class="quiz-opt" data-step="1" data-val="inst" onclick="selectOpt(this)"><span class="quiz-opt-letter">D</span>Institución o gobierno con agenda de eventos y actos públicos</button>
+        </div>
+      </div>
+
+      <div class="quiz-step" id="qStep2">
+        <div class="quiz-num">Pregunta 3 de 3</div>
+        <div class="quiz-q">¿En qué momento está?</div>
+        <div class="quiz-options">
+          <button class="quiz-opt" data-step="2" data-val="transf" onclick="selectOpt(this)"><span class="quiz-opt-letter">A</span>Transformación — rebranding, cambio estratégico, nueva etapa</button>
+          <button class="quiz-opt" data-step="2" data-val="crec" onclick="selectOpt(this)"><span class="quiz-opt-letter">B</span>Crecimiento — escala rápida, más visibilidad, nuevas audiencias</button>
+          <button class="quiz-opt" data-step="2" data-val="estab" onclick="selectOpt(this)"><span class="quiz-opt-letter">C</span>Estabilidad — consolida posición, comunica logros e impacto</button>
+          <button class="quiz-opt" data-step="2" data-val="riesgo" onclick="selectOpt(this)"><span class="quiz-opt-letter">D</span>Riesgo — alta exposición mediática, regulación o tensión interna</button>
+        </div>
+      </div>
+
+      <div class="resultado-wrap" id="resultado">
+        <div class="resultado-eyebrow">Tu producto recomendado</div>
+        <div class="resultado-nombre" id="resNombre"></div>
+        <div class="resultado-sub" id="resSub"></div>
+        <div class="resultado-razon" id="resRazon"></div>
+        <div class="res-btns">
+          <button class="btn-ghost" onclick="resetQuiz()">← Volver a empezar</button>
+          <button class="btn-ghost" onclick="goTo(4)">Ver los vectores →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: VECTORES -->
+  <div class="slide slide-vec" data-label="Vectores" data-idx="4">
+    <div class="vec-head">
+      <div class="eyebrow">04. La apuesta mayor</div>
+      <h2 class="slide-h"><span class="ghost">3.0</span>TRES VECTORES<br><span class="y">DISRUPTIVOS</span></h2>
+    </div>
+    <div class="vec-list">
+      <div class="vec-item">
+        <div class="vec-arrow">→</div>
+        <div class="vec-body">
+          <h3>De contar a hacer vivir</h3>
+          <p>Las empresas ya saben contar historias; el problema es que nadie las puede experimentar. PÚBLICA 3.0 propone sistemas donde las decisiones se recorren, las tensiones se atraviesan y los puntos de vista se eligen. No comunicamos lo que pasó, diseñamos cómo se vive.</p>
+        </div>
+      </div>
+      <div class="vec-item">
+        <div class="vec-arrow">→</div>
+        <div class="vec-body">
+          <h3>De mostrar a hacer sentir</h3>
+          <p>Los valores, la cultura, el liderazgo — todo se declara, pero no se percibe. Convertimos lo abstracto en experiencia: espacios que reaccionan, retratos que cambian, interfaces que responden. La empresa deja de explicarse, empieza a sentirse.</p>
+        </div>
+      </div>
+      <div class="vec-item">
+        <div class="vec-arrow">→</div>
+        <div class="vec-body">
+          <h3>De simplificar a mostrar complejidad</h3>
+          <p>La comunicación corporativa tiende a simplificar, pero las organizaciones reales son contradictorias, tensas, ambiguas. PÚBLICA 3.0 trabaja sobre esa complejidad desde múltiples perspectivas, decisiones sin respuesta correcta e información incompleta. No buscamos claridad artificial, diseñamos sistemas que sostienen lo complejo.</p>
+        </div>
+      </div>
+    </div>
+    <button class="slide-nav-btn" onclick="goTo(5)" style="margin-top:2rem;align-self:flex-start;">¿Con cuál arrancamos? <span>→</span></button>
+  </div>
+
+  <!-- SLIDE 5: CIERRE -->
+  <div class="slide slide-cierre" data-label="Cierre" data-idx="5">
+    <div class="cierre-pulse"></div>
+    <div class="cierre-pulse2"></div>
+    <div class="cierre-eyebrow">05. Próximo paso</div>
+    <h2 class="cierre-h">
+      <span class="cierre-word w1">¿CON CUÁL</span><br>
+      <span class="cierre-word w2">ARRANCAMOS</span><br>
+      <span class="cierre-word w3">EL PILOTO?</span>
+    </h2>
+  </div>
+
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="handleModalClick(event)">
+  <div class="modal-inner" onclick="event.stopPropagation()">
+    <div class="modal-bar">
+      <div class="modal-bar-left">
+        <span class="modal-bar-eje" id="mBarEje"></span>
+        <span class="modal-bar-name" id="mBarName"></span>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕ &nbsp;cerrar</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-left">
+        <div>
+          <div class="modal-accent"></div>
+          <div class="modal-prod-num" id="mNum"></div>
+          <div class="modal-nombre" id="mNombre"></div>
+          <div class="modal-sub" id="mSub"></div>
+          <div class="modal-tagline" id="mTagline"></div>
+        </div>
+        <div class="modal-pilot-block">
+          <div class="mf-label">Cliente piloto</div>
+          <div class="mf-val" id="mPilot"></div>
+        </div>
+      </div>
+      <div class="modal-right">
+        <div class="modal-field"><div class="mf-label">Problema que resuelve</div><div class="mf-val" id="mProblema"></div></div>
+        <div class="modal-field"><div class="mf-label">Formato del entregable</div><div class="mf-val" id="mFormato"></div></div>
+        <div class="modal-field"><div class="mf-label">Herramientas</div><div class="mf-val" id="mHerramientas"></div></div>
+        <div class="modal-field"><div class="mf-label">Rol de Producción</div><div class="mf-val" id="mRol"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── DATA ──────────────────────────────────────────────
+const EJES = [
+  { num:"EJE 1.", titulo:"HACER VISIBLE", subtit:"Entender la organización", productos:[
+    { num:"01.", nombre:"DATOS VIVOS,", sub:"Datos que se entienden.", tags:["datos","corp","estab"],
+      tagline:"Plataforma interactiva que convierte métricas (ESG, performance, cultura) en historias navegables, conectando datos con casos reales y decisiones humanas.",
+      problema:"Las empresas producen grandes volúmenes de datos, pero no logran traducirlos en narrativa ni en impacto. Los reportes son correctos, pero no generan comprensión ni acción.",
+      formato:"Plataforma interactiva tipo dashboard donde cada métrica está vinculada a historias humanas. Permite navegar por capas (individuo, equipo, sistema) y explorar el impacto de cada dato a través de recorridos narrativos.",
+      herramientas:["Figma (prototipo)","Webflow (frontend)","Notion (estructura de contenidos)","ChatGPT / Claude (traducción narrativa de datos)","Google Looker Studio (visualización gratuita)","Airtable (base de datos simple)"],
+      rol:"Orquestar datos + narrativa + UX. Traducir métricas en recorridos entendibles y visuales.",
+      piloto:"Mercado Libre (ESG), compañías energéticas como YPF o bancos que necesitan traducir datos complejos en narrativa pública." },
+    { num:"02.", nombre:"RED COLMENA,", sub:"Visibilizar cómo funciona la organización.", tags:["cultura","tech","crec"],
+      tagline:"Una plataforma que visualiza la organización como red viva: cada persona, decisión y acción conectada en un sistema.",
+      problema:"La cultura se enuncia, pero no se entiende. Las empresas no logran ver cómo lo individual construye (o rompe) lo colectivo.",
+      formato:"Visualización interactiva tipo red donde cada persona, acción o decisión aparece como una célula conectada, permitiendo navegar relaciones, detectar clusters y entender cómo se construye el valor colectivo.",
+      herramientas:["Miro (mapeo colaborativo)","Kumu (visualización de redes)","Notion (sistema de tagging)","ChatGPT / Claude (síntesis de relaciones)"],
+      rol:"Traducir entrevistas, dinámicas y decisiones en una lógica visual sistémica comprensible.",
+      piloto:"Empresas en crecimiento o transformación cultural —como Ualá, Globant o Tiendanube." }
+  ]},
+  { num:"EJE 2.", titulo:"HACER SENTIR", subtit:"Experimentar la empresa", productos:[
+    { num:"03.", nombre:"HUMAN LAB,", sub:"Transformar la cultura en experiencia.", tags:["cultura","inst","transf"],
+      tagline:"Instalaciones inmersivas donde la cultura y las decisiones de una empresa se experimentan físicamente.",
+      problema:"La cultura se comunica en slides, pero no se vive. Los espacios corporativos no generan experiencia ni conexión real.",
+      formato:"Instalación inmersiva donde los usuarios recorren situaciones activadas por sensores, experimentando decisiones y valores de la empresa en primera persona, con narrativas que cambian según la interacción.",
+      herramientas:["TouchDesigner (programación visual)","Runway (contenido audiovisual con IA)","Unity (entornos interactivos)","Arduino (sensores físicos)"],
+      rol:"Diseñar la experiencia completa: narrativa, espacio, interacción y ejecución técnica.",
+      piloto:"Organizaciones con espacios físicos relevantes o presencia en eventos como IDEA o Endeavor." }
+  ]},
+  { num:"EJE 3.", titulo:"HACER VIVIR", subtit:"Participar en la complejidad", productos:[
+    { num:"04.", nombre:"RELATO EXPANDIDO,", sub:"Expandir las historias.", tags:["narrativa","lider","transf"],
+      tagline:"Sistema narrativo interactivo que combina piezas generativas y un micrositio navegable para explorar decisiones, tensiones y múltiples versiones de una historia.",
+      problema:"Las empresas cuentan historias lineales que no reflejan la complejidad real. El storytelling corporativo no genera involucramiento ni credibilidad.",
+      formato:"Ecosistema narrativo: pieza visual dinámica donde el relato cambia según decisiones + micrositio interactivo donde el usuario recorre la historia desde múltiples perspectivas.",
+      herramientas:["Runway (video generativo)","Midjourney (imágenes)","After Effects (motion)","ChatGPT / Claude (narrativa)","Webflow (micrositio)","Figma (UX/UI)","GSAP (animación)"],
+      rol:"Diseñar el sistema narrativo: definir variables, estructurar recorridos y coordinar la traducción a piezas interactivas.",
+      piloto:"Empresas en transformación o líderes expuestos que necesitan reconstruir su narrativa pública." },
+    { num:"05.", nombre:"SIMULADOR DE CRISIS,", sub:"Ensayarla antes de vivirla.", tags:["crisis","corp","riesgo"],
+      tagline:"Plataforma para entrenar la toma de decisiones en situaciones críticas, antes de que sucedan.",
+      problema:"Las empresas no entrenan crisis: reaccionan tarde y con alto costo reputacional.",
+      formato:"Plataforma interactiva de simulación donde los equipos enfrentan escenarios de crisis en tiempo real, toman decisiones bajo presión y reciben devoluciones comparativas con casos reales.",
+      herramientas:["Notion (lógica de simulación)","ChatGPT / Claude (generación de escenarios)","Typeform (toma de decisiones)","Glide (aplicación interactiva)"],
+      rol:"Diseñar escenarios, estructurar la experiencia y traducir decisiones en aprendizajes.",
+      piloto:"Empresas con alta exposición regulatoria —bancos, Mercado Libre, Uber." }
+  ]},
+  { num:"EJE 4.", titulo:"HACER PENSAR", subtit:"Cuestionar la organización", productos:[
+    { num:"06.", nombre:"RADAR LATENTE,", sub:"Detectar antes de que explote.", tags:["crisis","corp","riesgo"],
+      tagline:"Sistema que permite ver lo que no está en los reportes: percepciones, rumores y clima interno/externo.",
+      problema:"Las empresas solo acceden a información filtrada. No detectan tensiones reales a tiempo.",
+      formato:"Dashboard que visualiza percepciones indirectas a través de patrones, mostrando clusters, tensiones y alertas tempranas sobre clima organizacional o reputación externa.",
+      herramientas:["ChatGPT / Claude (análisis semántico)","Flourish (dashboards)","Scraping + datasets abiertos","Notion (organización de inputs)"],
+      rol:"Recolectar, interpretar y traducir señales débiles en insights accionables.",
+      piloto:"Empresas en contextos de alta exposición mediática o crisis reputacional." },
+    { num:"07.", nombre:"MARCA CAMALEÓN,", sub:"Una misma marca, adaptativa.", tags:["narrativa","corp","crec"],
+      tagline:"Sistema que adapta la narrativa de la empresa según quién la está mirando.",
+      problema:"La comunicación es uniforme, pero las audiencias son distintas. Eso reduce relevancia e impacto.",
+      formato:"Plataforma o sitio dinámico donde el contenido, tono y datos se adaptan según el tipo de usuario (empleado, inversor, cliente, prensa), manteniendo coherencia pero ajustando el mensaje.",
+      herramientas:["Webflow CMS (contenido adaptable)","Notion (estructura de mensajes)","ChatGPT / Claude (personalización)","Lógica condicional (segmentación)"],
+      rol:"Definir segmentos, coordinar contenido y asegurar coherencia entre versiones.",
+      piloto:"Multinacionales o compañías públicas con múltiples audiencias simultáneas." }
+  ]}
+];
+
+const ALL_PRODS = EJES.flatMap((e,ei) => e.productos.map((p,pi) => ({...p,ei,pi,ejeLabel:e.num+' '+e.titulo})));
+
+// ── QUIZ ──────────────────────────────────────────────
+let answers = [], quizStep = 0;
+
+function selectOpt(btn) {
+  const step = parseInt(btn.dataset.step);
+  btn.closest('.quiz-options').querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  answers[step] = btn.dataset.val;
+  setTimeout(() => {
+    if (step < 2) {
+      document.getElementById('qStep'+step).classList.remove('active');
+      quizStep = step + 1;
+      document.getElementById('qStep'+quizStep).classList.add('active');
+      updateQProgress();
+    } else { showResultado(); }
+  }, 380);
+}
+
+function updateQProgress() {
+  document.querySelectorAll('.qp-bar').forEach((b,i) => {
+    b.classList.remove('done','cur');
+    if (i < quizStep) b.classList.add('done');
+    else if (i === quizStep) b.classList.add('cur');
+  });
+}
+
+// Tracking de combinaciones usadas (serializa las 3 respuestas como clave)
+let usedCombos = new Set();
+
+function showResultado() {
+  const comboKey = answers.slice().sort().join('|');
+  usedCombos.add(comboKey);
+
+  const scores = ALL_PRODS.map(p => answers.reduce((s,a) => s + (p.tags.includes(a)?1:0), 0));
+  const best = ALL_PRODS[scores.indexOf(Math.max(...scores))];
+
+  document.getElementById('resNombre').textContent = best.nombre;
+  document.getElementById('resSub').textContent = best.sub;
+
+  // Razón personalizada según respuestas
+  const razones = {
+    datos: 'tu cliente tiene un problema de traducción: los datos existen pero no comunican',
+    cultura: 'tu cliente necesita hacer visible lo que ocurre adentro de la organización',
+    narrativa: 'tu cliente necesita adaptar su mensaje a cada audiencia de forma relevante',
+    crisis: 'tu cliente necesita anticiparse y prepararse antes de que llegue la presión'
+  };
+  const comboYaUsada = [...usedCombos].filter(k => k === comboKey).length > 1;
+  const avisoRepetido = comboYaUsada ? ' — Ya exploraste esta combinación antes. Probá cambiar alguna respuesta.' : '';
+  document.getElementById('resRazon').textContent =
+    'Este producto encaja porque ' + (razones[answers[0]] || 'aborda exactamente el problema que describiste') +
+    '. ' + best.problema + avisoRepetido;
+  updateUsedCombosUI();
+
+  document.querySelectorAll('.quiz-step').forEach(s => s.classList.remove('active'));
+  document.querySelector('.quiz-progress').style.display = 'none';
+  const res = document.getElementById('resultado');
+  res.classList.add('visible');
+
+  // Highlight pill en slide de ejes
+  document.querySelectorAll('.prod-pill').forEach(p => {
+    p.classList.remove('highlighted');
+    if (p.querySelector('span:last-child').textContent.trim() === best.nombre.replace(',','').trim()) {
+      p.classList.add('highlighted');
+    }
+  });
+}
+
+function resetQuiz() {
+  answers = []; quizStep = 0;
+  document.querySelectorAll('.quiz-step').forEach((s,i) => {
+    s.classList.toggle('active', i===0);
+    s.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+  });
+  document.querySelector('.quiz-progress').style.display = '';
+  document.getElementById('resultado').classList.remove('visible');
+  updateQProgress();
+  document.querySelectorAll('.prod-pill').forEach(p => p.classList.remove('highlighted'));
+  updateUsedCombosUI();
+}
+
+function updateUsedCombosUI() {
+  // Calcular cuántas combinaciones posibles quedan sin usar
+  // Hay 4^3 = 64 combinaciones posibles, mostramos cuántas se usaron
+  const total = 64;
+  const used = usedCombos.size;
+  const counter = document.getElementById('comboCounter');
+  if (counter) {
+    if (used === 0) {
+      counter.style.display = 'none';
+    } else {
+      counter.style.display = 'block';
+      counter.textContent = used === 1
+        ? '1 combinación explorada de 64 posibles'
+        : used + ' combinaciones exploradas de 64 posibles';
+    }
+  }
+  // Si la combinación actual ya se usó, advertir en tiempo real
+  // (se chequea al llegar al paso 3)
+}
+
+// ── NAVEGACIÓN ────────────────────────────────────────
+const slides = document.querySelectorAll('.slide');
+let current = 0, transitioning = false;
+
+function goTo(idx) {
+  if (idx === current || idx < 0 || idx >= slides.length || transitioning) return;
+  transitioning = true;
+  const dir = idx > current ? 'up' : 'down';
+  slides[current].classList.remove('active');
+  slides[current].classList.add(dir === 'up' ? 'exit-up' : 'exit-down');
+  const prev = current;
+  current = idx;
+  slides[current].classList.add('active');
+  setTimeout(() => {
+    slides[prev].classList.remove('exit-up','exit-down');
+    transitioning = false;
+  }, 500);
+  updateNav();
+}
+
+function updateNav() {
+  document.getElementById('navLabel').textContent = slides[current].dataset.label || '';
+  document.querySelectorAll('.nav-dot').forEach((d,i) => d.classList.toggle('active', i===current));
+}
+
+let wLock = false;
+document.addEventListener('wheel', e => {
+  if (document.getElementById('modalOverlay').classList.contains('open')) return;
+  if (wLock) return; wLock = true; setTimeout(()=>wLock=false, 900);
+  if (e.deltaY > 30) goTo(current+1);
+  else if (e.deltaY < -30) goTo(current-1);
+},{passive:true});
+
+document.addEventListener('keydown', e => {
+  if (document.getElementById('modalOverlay').classList.contains('open')){if(e.key==='Escape')closeModal();return;}
+  if (e.key==='ArrowDown'||e.key==='ArrowRight') goTo(current+1);
+  if (e.key==='ArrowUp'||e.key==='ArrowLeft') goTo(current-1);
+});
+
+// ── NAV DOTS ──────────────────────────────────────────
+function renderNav() {
+  const c = document.getElementById('navDots');
+  slides.forEach((s,i)=>{
+    const b = document.createElement('button');
+    b.className='nav-dot'+(i===0?' active':'');
+    b.title = s.dataset.label||'';
+    b.onclick=()=>goTo(i);
+    c.appendChild(b);
+  });
+  document.getElementById('navLabel').textContent = slides[0].dataset.label||'';
+}
+
+// ── EJES GRID ─────────────────────────────────────────
+function renderEjes() {
+  const grid = document.getElementById('ejesGrid');
+  EJES.forEach((eje,ei)=>{
+    const col = document.createElement('div');
+    col.className='eje-col';
+    col.innerHTML=`
+      <div class="eje-num">${eje.num}</div>
+      <div class="eje-titulo">${eje.titulo}</div>
+      <div class="eje-subtit">${eje.subtit}</div>
+      ${eje.productos.map((p,pi)=>`
+        <button class="prod-pill" onclick="openModal(${ei},${pi})">
+          <span class="prod-pill-num">${p.num.replace('.','')}</span>
+          <span>${p.nombre.replace(',','')}</span>
+        </button>
+      `).join('')}
+    `;
+    grid.appendChild(col);
+  });
+}
+
+// ── MODAL ─────────────────────────────────────────────
+function openModal(ei,pi){
+  const eje=EJES[ei],p=eje.productos[pi];
+  document.getElementById('mBarEje').textContent=eje.num+' '+eje.titulo;
+  document.getElementById('mBarName').textContent=p.nombre.replace(',','');
+  document.getElementById('mNum').textContent=p.num;
+  document.getElementById('mNombre').textContent=p.nombre;
+  document.getElementById('mSub').textContent=p.sub;
+  document.getElementById('mTagline').textContent=p.tagline;
+  document.getElementById('mProblema').textContent=p.problema;
+  document.getElementById('mFormato').textContent=p.formato;
+  document.getElementById('mRol').textContent=p.rol;
+  document.getElementById('mPilot').textContent=p.piloto;
+  const hEl=document.getElementById('mHerramientas');
+  if(Array.isArray(p.herramientas)){
+    const ul=document.createElement('ul');
+    p.herramientas.forEach(h=>{const li=document.createElement('li');li.textContent=h;ul.appendChild(li);});
+    hEl.innerHTML='';hEl.appendChild(ul);
+  }else{hEl.textContent=p.herramientas;}
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){document.getElementById('modalOverlay').classList.remove('open');document.body.style.overflow='';}
+function handleModalClick(e){if(e.target===document.getElementById('modalOverlay'))closeModal();}
+
+// ── CURSOR ────────────────────────────────────────────
+const cursorDot=document.getElementById('cursorDot');
+const cursorRing=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  const el=document.elementFromPoint(mx,my);
+  const hoverable=el&&(el.closest('button')||el.closest('a'));
+  document.body.classList.toggle('hovering',!!hoverable);
+});
+(function anim(){
+  cursorDot.style.cssText=`left:${mx}px;top:${my}px`;
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  cursorRing.style.cssText=`left:${rx}px;top:${ry}px`;
+  requestAnimationFrame(anim);
+})();
+
+// ── INIT ──────────────────────────────────────────────
+renderEjes();
+renderNav();
+</script>
+</body>
+</html>
